@@ -1,5 +1,7 @@
 # Free Journal Finder
 
+**Live at [journals-finda.vercel.app](https://journals-finda.vercel.app)**
+
 [![tests](https://github.com/ayoadeiyiade/journal-finder/actions/workflows/tests.yml/badge.svg)](https://github.com/ayoadeiyiade/journal-finder/actions/workflows/tests.yml)
 [![update journal data](https://github.com/ayoadeiyiade/journal-finder/actions/workflows/update-data.yml/badge.svg)](https://github.com/ayoadeiyiade/journal-finder/actions/workflows/update-data.yml)
 
