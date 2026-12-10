@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Journal Finder · open access journals with no author fees</title>
+<meta name="description" content="Find open access journals that charge authors nothing, see which are indexed in Scopus, how fast they publish, and how to spot predatory journals. Built for African researchers, free for everyone.">
+<meta property="og:title" content="Free Journal Finder">
+<meta property="og:description" content="Open access journals with no author fees, with Scopus quartiles and publishing speed. Built for African researchers.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F766E'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-size='18' fill='%23fff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAFAF8;color:#16181C;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;line-height:1.55}
+a{color:#0F5F58}a:hover{color:#0B4540}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #0F766E;outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px 64px}
+header{padding:36px 0 20px}
+h1{margin:0 0 8px;font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+.lede{margin:0;max-width:700px;color:#3A3F47;font-size:17px}
+nav{display:flex;gap:22px;border-bottom:1px solid #E2E3DF;margin:24px 0 20px}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:0 2px;min-height:44px;font:inherit;font-size:15px;color:#4A4F57;cursor:pointer}
+nav button[aria-selected=true]{color:#16181C;font-weight:500;border-bottom-color:#0F766E}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search input{flex:1 1 320px;min-height:48px;padding:0 16px;border:1px solid #C9CBC6;border-radius:8px;font:inherit;font-size:16px;background:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:18px;font-size:14px}
+.filters label{display:inline-flex;align-items:center;gap:7px;min-height:40px;cursor:pointer}
+.filters select{min-height:40px;padding:0 10px;border:1px solid #C9CBC6;border-radius:6px;background:#fff;font:inherit;font-size:14px;color:#16181C}
+.filters input[type=checkbox]{width:18px;height:18px;accent-color:#0F766E}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#4A4F57;font-size:14px;margin-bottom:12px}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:1px solid #E2E3DF;border-radius:8px;padding:16px 18px}
+.card h2{margin:0 0 2px;font-size:17px;font-weight:600;line-height:1.35}
+.card h2 a{color:#16181C;text-decoration:none}.card h2 a:hover{text-decoration:underline}
+.pub{color:#4A4F57;font-size:14px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.b{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:500;background:#F0F0EC;color:#3A3F47}
+.b.free{background:#E3F4EE;color:#0B5A4C}
+.b.fee{background:#FCEFE3;color:#8A4510}
+.b.q1,.b.q2{background:#E6EEFB;color:#1E3F8A}
+.b.q3,.b.q4,.b.sc{background:#EEF0F7;color:#3B4466}
+.b.seal{background:#FFF6D9;color:#6B5200}
+.topics{font-size:13.5px;color:#4A4F57;margin-bottom:10px}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.muted{color:#4A4F57}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#4A4F57}
+.more[hidden]{display:none}
+.more{display:block;margin:18px auto 0;min-height:44px;padding:0 22px;border:1px solid #C9CBC6;border-radius:6px;background:#fff;font:inherit;font-weight:500;cursor:pointer}
+.empty,.loading{padding:40px 0;text-align:center;color:#4A4F57}
+.panel[hidden]{display:none}
+.prose{max-width:720px}
+.prose h2{font-size:20px;margin:28px 0 8px}
+.prose h2:first-child{margin-top:4px}
+.prose p,.prose li{color:#2B2F36}
+.prose ul{padding-left:20px}
+.prose li{margin-bottom:6px}
+.note{background:#fff;border:1px solid #E2E3DF;border-left:0;border-radius:8px;padding:14px 16px;color:#3A3F47;font-size:14px;margin-top:18px}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid #E2E3DF;font-size:13px;color:#4A4F57}
+@media (max-width:560px){h1{font-size:28px}.wrap{padding:0 16px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Free Journal Finder</h1>
+<p class="lede">Open access journals that charge authors nothing to publish, with their Scopus quartile, how long they take to publish, and where to send your manuscript. Built for African researchers, free for everyone.</p>
+</header>
+
+<nav role="tablist" aria-label="Sections">
+<button role="tab" id="tab-find" aria-controls="panel-find" aria-selected="true">Find a journal</button>
+<button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Spot a predatory journal</button>
+<button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">About the data</button>
+</nav>
+
+<section class="panel" id="panel-find" role="tabpanel" aria-labelledby="tab-find">
+<div class="search">
+<label for="q" class="sr" style="position:absolute;left:-9999px">Search journals</label>
+<input id="q" type="search" placeholder="Search a topic, journal name, publisher or ISSN, e.g. malaria, machine learning, 2345-678X" autocomplete="off">
+</div>
+<div class="filters">
+<select id="field" aria-label="Field"><option value="">All fields</option></select>
+<select id="index" aria-label="Indexing">
+<option value="">Any indexing</option>
+<option value="scopus">In Scopus (SJR)</option>
+<option value="q12">Scopus Q1 or Q2 only</option>
+</select>
+<select id="speed" aria-label="Time to publication">
+<option value="">Any speed</option>
+<option value="8">Publishes in 8 weeks or less</option>
+<option value="12">12 weeks or less</option>
+<option value="20">20 weeks or less</option>
+</select>
+<select id="sort" aria-label="Sort">
+<option value="best">Sort: best match</option>
+<option value="sjr">Sort: highest SJR</option>
+<option value="h">Sort: highest h-index</option>
+<option value="fast">Sort: fastest</option>
+<option value="az">Sort: A to Z</option>
+</select>
+<label><input type="checkbox" id="free" checked> No author fees</label>
+<label><input type="checkbox" id="africa"> Published in Africa</label>
+<label><input type="checkbox" id="english"> Accepts English</label>
+</div>
+<div class="meta"><span id="count" aria-live="polite"></span><span id="updated"></span></div>
+<div class="list" id="results"><div class="loading">Loading journals…</div></div>
+<button class="more" id="more" hidden>Show more</button>
+</section>
+
+<section class="panel prose" id="panel-check" role="tabpanel" aria-labelledby="tab-check" hidden>
+<h2>Before you submit, check these</h2>
+<p>Predatory journals take a fee, skip real peer review and publish anything. A paper there can count against you in promotion or PhD assessments, and you usually can't publish the same work elsewhere afterwards. These checks catch most of them.</p>
+<ul>
+<li><strong>Is it indexed where it claims?</strong> Search it on this site (DOAJ) and on <a href="https://www.scimagojr.com/">SCImago</a> or Scopus. Many predatory journals claim "Scopus indexed" or show fake impact factors. Check the ISSN yourself, not just the name, since some copy the names of real journals.</li>
+<li><strong>Did they email you first?</strong> Flattering invitations to submit, often to a journal outside your field, are the most common sign.</li>
+<li><strong>Is the review too fast?</strong> Real peer review takes weeks. Promises of acceptance in a few days, or "guaranteed publication", are red flags.</li>
+<li><strong>Is the fee clear up front?</strong> Legitimate journals state their charges on their website before you submit. Fees that appear only after acceptance are a warning.</li>
+<li><strong>Who is on the editorial board?</strong> Look the editors up. Real editors have real affiliations and list the journal on their own profiles.</li>
+<li><strong>Read a few published papers.</strong> Poor English, wildly mixed topics and obvious errors tell you a lot.</li>
+<li><strong>Is the website consistent?</strong> Check that the address, contact email and ISSN match across the site, and that the domain isn't a near copy of a well-known publisher's.</li>
+</ul>
+<p>Not being in DOAJ or Scopus doesn't make a journal predatory: many good journals, including new ones, aren't indexed yet. But a journal that claims an indexing it doesn't have is a strong warning sign.</p>
+<p>For a fuller checklist, see <a href="https://thinkchecksubmit.org/">Think. Check. Submit.</a></p>
+</section>
+
+<section class="panel prose" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+<h2>Where the data comes from</h2>
+<ul>
+<li><strong><a href="https://doaj.org/">DOAJ</a></strong>, the Directory of Open Access Journals, lists every journal here along with its fees, review process, typical time to publication and author guidelines. DOAJ vets journals before listing them.</li>
+<li><strong><a href="https://www.scimagojr.com/">SCImago Journal Rank</a></strong> provides the SJR score and quartile. SJR is calculated from Scopus data, so a journal with an SJR is indexed in Scopus.</li>
+<li><strong><a href="https://openalex.org/">OpenAlex</a></strong> adds citation figures where SCImago has none.</li>
+</ul>
+<p>The data refreshes automatically every week. <span id="sources"></span></p>
+<h2>What it doesn't cover</h2>
+<p>Only open access journals listed in DOAJ appear. Many subscription journals also publish for free, but they aren't listed here, because their open access fees aren't recorded in one public place. Fees and indexing change, so always confirm on the journal's own site and on your institution's approved list before submitting.</p>
+<div class="note">Built by <a href="https://ayoadeiyiade.vercel.app">Ayoade Victor Iyiade</a>. Free and open source on <a href="https://github.com/ayoadeiyiade/journal-finder">GitHub</a>. Found a mistake or want a feature? Open an issue there.</div>
+</section>
+
+<footer>Data: DOAJ (CC BY-SA), SCImago Journal &amp; Country Rank (from Scopus), OpenAlex (CC0). Not affiliated with any of them.</footer>
+</div>
+
+<script>
+(function () {
+  const PAGE = 25;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+  let journals = [], filtered = [], shown = 0;
+
+  // ---------- tabs ----------
+  const tabs = ["find", "check", "about"];
+  function showTab(id, focus) {
+    tabs.forEach(t => {
+      const on = t === id;
+      $("tab-" + t).setAttribute("aria-selected", on);
+      $("tab-" + t).tabIndex = on ? 0 : -1;
+      $("panel-" + t).hidden = !on;
+    });
+    if (focus) $("tab-" + id).focus();
+  }
+  tabs.forEach(t => $("tab-" + t).addEventListener("click", () => showTab(t)));
+  document.querySelector("[role=tablist]").addEventListener("keydown", e => {
+    const i = tabs.findIndex(t => $("tab-" + t).getAttribute("aria-selected") === "true");
+    if (e.key === "ArrowRight") { e.preventDefault(); showTab(tabs[(i + 1) % tabs.length], true); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); showTab(tabs[(i + tabs.length - 1) % tabs.length], true); }
+  });
+
+  // ---------- filtering ----------
+  const controls = ["q", "field", "index", "speed", "sort", "free", "africa", "english"];
+  const state = () => ({
+    q: $("q").value.trim().toLowerCase(),
+    field: $("field").value, index: $("index").value, speed: +$("speed").value || 0, sort: $("sort").value,
+    free: $("free").checked, africa: $("africa").checked, english: $("english").checked,
+  });
+
+  function score(j, words) {
+    if (!words.length) return 0;
+    let s = 0;
+    for (const w of words) {
+      if (j._title.includes(w)) s += 3;
+      else if (j._topic.includes(w)) s += 2;
+      else if (j._rest.includes(w)) s += 1;
+      else return -1;
+    }
+    return s;
+  }
+
+  function apply() {
+    const f = state();
+    const words = f.q.split(/\s+/).filter(Boolean);
+    const issnQuery = /^\d{4}-?\d{3}[\dx]$/i.test(f.q) ? f.q.replace("-", "").toUpperCase() : "";
+    filtered = [];
+    for (const j of journals) {
+      if (f.free && j.fee) continue;
+      if (f.africa && !j.africa) continue;
+      if (f.english && !/english/i.test(j.languages)) continue;
+      if (f.field && !j.subjects.includes(f.field)) continue;
+      if (f.index === "scopus" && !j.scopus) continue;
+      if (f.index === "q12" && !(j.quartile === "Q1" || j.quartile === "Q2")) continue;
+      if (f.speed && !(j.weeks && j.weeks <= f.speed)) continue;
+      let s = 0;
+      if (issnQuery) { if (!j.issns.some(i => i.replace("-", "") === issnQuery)) continue; }
+      else { s = score(j, words); if (s < 0) continue; }
+      j._score = s;
+      filtered.push(j);
+    }
+    const quality = j => (j.sjr || 0) * 10 + (j.h_index || 0) / 10;
+    const sorters = {
+      best: (a, b) => b._score - a._score || quality(b) - quality(a),
+      sjr: (a, b) => (b.sjr || 0) - (a.sjr || 0) || quality(b) - quality(a),
+      h: (a, b) => (b.h_index || 0) - (a.h_index || 0),
+      fast: (a, b) => (a.weeks || 999) - (b.weeks || 999),
+      az: (a, b) => a.title.localeCompare(b.title),
+    };
+    filtered.sort(sorters[f.sort] || sorters.best);
+    shown = 0;
+    $("results").innerHTML = "";
+    $("count").textContent = `${filtered.length.toLocaleString()} journal${filtered.length === 1 ? "" : "s"}`;
+    if (!filtered.length) {
+      $("results").innerHTML = `<div class="empty">No journals match. Try fewer words, or untick a filter.${f.free ? " Some good journals charge a fee but waive it for authors from lower-income countries: untick <strong>No author fees</strong> to see them." : ""}</div>`;
+    }
+    more();
+    syncUrl(f);
+  }
+
+  function card(j) {
+    const issn = j.issns[0] || "";
+    const badges = [
+      j.fee ? `<span class="b fee">Fee${j.fee_amount ? ": " + esc(j.fee_amount) : ""}</span>${j.waiver ? '<span class="b">Waiver available</span>' : ""}` : '<span class="b free">No author fees</span>',
+      j.scopus ? `<span class="b ${j.quartile ? j.quartile.toLowerCase() : "sc"}">Scopus${j.quartile ? " " + j.quartile : ""}${j.sjr ? " · SJR " + j.sjr.toFixed(2) : ""}</span>` : "",
+      j.weeks ? `<span class="b">~${j.weeks} weeks to publish</span>` : "",
+      j.h_index ? `<span class="b">h-index ${j.h_index}</span>` : "",
+      j.seal ? '<span class="b seal">DOAJ Seal</span>' : "",
+    ].join("");
+    const site = safeUrl(j.url), guide = safeUrl(j.guidelines);
+    return `<article class="card">
+      <h2>${site ? `<a href="${esc(site)}" rel="noopener" target="_blank">${esc(j.title)}</a>` : esc(j.title)}</h2>
+      <div class="pub">${esc(j.publisher)}${j.country ? " · " + esc(j.country) : ""}${j.languages ? " · " + esc(j.languages) : ""}</div>
+      <div class="badges">${badges}</div>
+      ${j.topics.length ? `<div class="topics">${esc(j.topics.join(" · "))}</div>` : ""}
+      <div class="links">
+        ${guide ? `<a href="${esc(guide)}" rel="noopener" target="_blank">Author guidelines</a>` : ""}
+        ${issn ? `<a href="https://doaj.org/toc/${esc(issn)}" rel="noopener" target="_blank">DOAJ record</a>` : ""}
+        ${issn ? `<a href="https://www.scimagojr.com/journalsearch.php?q=${esc(issn.replace("-", ""))}" rel="noopener" target="_blank">Check on SCImago</a>` : ""}
+        ${j.review ? `<span class="muted mono">${esc(j.review)}</span>` : ""}
+        <span class="mono">ISSN ${esc(j.issns.join(", ") || "n/a")}</span>
+      </div></article>`;
+  }
+
+  function more() {
+    const next = filtered.slice(shown, shown + PAGE);
+    $("results").insertAdjacentHTML("beforeend", next.map(card).join(""));
+    shown += next.length;
+    $("more").hidden = shown >= filtered.length;
+  }
+  $("more").addEventListener("click", more);
+
+  // ---------- shareable links ----------
+  function syncUrl(f) {
+    const p = new URLSearchParams();
+    if (f.q) p.set("q", $("q").value.trim());
+    ["field", "index", "sort"].forEach(k => f[k] && f[k] !== "best" && p.set(k, f[k]));
+    if (f.speed) p.set("speed", f.speed);
+    if (!f.free) p.set("free", "0");
+    if (f.africa) p.set("africa", "1");
+    if (f.english) p.set("english", "1");
+    const qs = p.toString();
+    history.replaceState(null, "", qs ? "?" + qs : location.pathname);
+  }
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    if (p.has("q")) $("q").value = p.get("q");
+    ["field", "index", "sort", "speed"].forEach(k => p.has(k) && ($(k).value = p.get(k)));
+    if (p.get("free") === "0") $("free").checked = false;
+    if (p.get("africa") === "1") $("africa").checked = true;
+    if (p.get("english") === "1") $("english").checked = true;
+  }
+
+  // ---------- load ----------
+  let timer;
+  controls.forEach(id => $(id).addEventListener(id === "q" ? "input" : "change", () => { clearTimeout(timer); timer = setTimeout(apply, id === "q" ? 180 : 0); }));
+
+  fetch("data/journals.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+    const F = data.fields;
+    journals = data.rows.map(row => {
+      const j = {};
+      F.forEach((k, i) => j[k] = row[i]);
+      j._title = j.title.toLowerCase();
+      j._topic = (j.topics.join(" ") + " " + j.keywords + " " + j.subjects.join(" ")).toLowerCase();
+      j._rest = (j.publisher + " " + j.country).toLowerCase();
+      return j;
+    });
+    const fields = [...new Set(journals.flatMap(j => j.subjects))].sort();
+    $("field").insertAdjacentHTML("beforeend", fields.map(f => `<option>${esc(f)}</option>`).join(""));
+    $("updated").textContent = `Data updated ${data.updated}`;
+    const s = data.sources || {};
+    $("sources").textContent = `Latest refresh: ${data.updated}, with ${(s.doaj || 0).toLocaleString()} DOAJ journals, ${(s.scimago || 0).toLocaleString()} matched to SCImago and ${(s.openalex || 0).toLocaleString()} to OpenAlex.`;
+    readUrl();
+    apply();
+  }).catch(() => {
+    $("results").innerHTML = '<div class="empty">The journal list could not be loaded. Please refresh, or try again in a few minutes.</div>';
+  });
+})();
+</script>
+</body>
+</html>
