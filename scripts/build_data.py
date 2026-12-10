@@ -2,7 +2,8 @@
 
 Sources, all free and public:
   DOAJ      every open access journal it indexes, with fees, review speed and subjects
-  SCImago   SJR ranks and quartiles, which are computed from Scopus data
+  SCImago   SJR ranks and quartiles, computed from Scopus data (data/sjr.csv,
+            downloaded by hand once a year, since SCImago blocks scripts)
   OpenAlex  citation counts and h-index per journal (CC0)
 
 Run by a weekly GitHub Action. Each source after DOAJ is optional: if one is
@@ -28,9 +29,11 @@ from datetime import date
 from pathlib import Path
 
 DOAJ_CSV_URL = "https://doaj.org/csv"
-SJR_CSV_URL = "https://www.scimagojr.com/journalrank.php?out=xls"
 OPENALEX_URL = "https://api.openalex.org/sources"
 USER_AGENT = "journal-finder/1.0 (+https://github.com/ayoadeiyiade/journal-finder)"
+# SCImago refuses automated downloads, so a copy downloaded by hand from
+# scimagojr.com is kept here. SJR is published once a year, so it rarely changes.
+SJR_FILE = Path(__file__).resolve().parent.parent / "data" / "sjr.csv"
 
 AFRICAN_COUNTRIES = {
     "Algeria", "Angola", "Benin", "Botswana", "Burkina Faso", "Burundi", "Cabo Verde", "Cape Verde",
@@ -48,8 +51,9 @@ AFRICAN_COUNTRIES = {
 FIELDS = [
     "title", "url", "guidelines", "issns", "publisher", "country", "africa", "languages",
     "subjects", "topics", "keywords", "fee", "fee_amount", "waiver", "weeks", "review", "seal",
-    "scopus", "quartile", "sjr", "h_index", "citedness", "works",
+    "scopus", "quartile", "sjr", "h_index",
 ]
+BOOL_FIELDS = {"africa", "fee", "waiver", "seal", "scopus"}
 
 
 # ---------------------------------------------------------------- helpers
@@ -250,6 +254,18 @@ def add_openalex(journals: list[dict], batch: int = 50, pause: float = 0.15) -> 
 
 # ---------------------------------------------------------------- output
 
+def compact(j: dict, field: str):
+    v = j[field]
+    if field in BOOL_FIELDS:
+        return 1 if v else 0
+    if field == "guidelines" and v and j["url"]:
+        # many guideline links sit on the journal's own site: store just the path
+        base = j["url"].rstrip("/")
+        if v.startswith(base + "/"):
+            return v[len(base):]
+    return v
+
+
 def to_payload(journals: list[dict], sources: dict) -> dict:
     journals = sorted(journals, key=lambda j: j["title"].lower())
     return {
@@ -257,14 +273,14 @@ def to_payload(journals: list[dict], sources: dict) -> dict:
         "count": len(journals),
         "sources": sources,
         "fields": FIELDS,
-        "rows": [[j[f] for f in FIELDS] for j in journals],
+        "rows": [[compact(j, f) for f in FIELDS] for j in journals],
     }
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--doaj", help="local DOAJ CSV instead of downloading")
-    ap.add_argument("--sjr", help="local SCImago CSV instead of downloading")
+    ap.add_argument("--sjr", help="SCImago CSV to use instead of data/sjr.csv")
     ap.add_argument("--no-sjr", action="store_true")
     ap.add_argument("--no-openalex", action="store_true")
     ap.add_argument("--out", default="public/data/journals.json")
@@ -280,12 +296,12 @@ def main(argv=None):
 
     if not args.no_sjr:
         print("SCImago ...")
-        try:
-            sjr_text = Path(args.sjr).read_text(encoding="utf-8-sig") if args.sjr else fetch(SJR_CSV_URL, 300).decode("utf-8-sig")
-            sources["scimago"] = add_sjr(journals, parse_sjr(sjr_text))
-            print(f"  {sources['scimago']} matched")
-        except Exception as exc:
-            print(f"  skipped: {exc}", file=sys.stderr)
+        sjr_path = Path(args.sjr) if args.sjr else SJR_FILE
+        if sjr_path.exists():
+            sources["scimago"] = add_sjr(journals, parse_sjr(sjr_path.read_text(encoding="utf-8-sig")))
+            print(f"  {sources['scimago']} matched from {sjr_path.name}")
+        else:
+            print(f"  skipped: {sjr_path} not found", file=sys.stderr)
 
     if not args.no_openalex:
         print("OpenAlex ...")

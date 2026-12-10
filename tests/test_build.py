@@ -83,3 +83,17 @@ def test_renamed_columns_still_parse():
     csv_text = "Journal title,Journal EISSN (online version),APC,Country of publisher,Publisher\nX Journal,1111-2222,No,Ghana,Accra Press\n"
     [j] = B.parse_doaj(csv_text)
     assert j["issns"] == ["1111-2222"] and j["africa"] and j["publisher"] == "Accra Press" and not j["fee"]
+
+
+def test_compact_output():
+    j = {"url": "https://j.example.org/", "guidelines": "https://j.example.org/authors", "fee": True}
+    assert B.compact(j, "guidelines") == "/authors"
+    assert B.compact(j, "fee") == 1
+    j2 = {"url": "https://j.example.org", "guidelines": "https://other.org/guide"}
+    assert B.compact(j2, "guidelines") == "https://other.org/guide"
+
+
+def test_missing_sjr_file_is_skipped(tmp_path):
+    out = tmp_path / "j.json"
+    B.main(["--doaj", str(FIX / "doaj_sample.csv"), "--sjr", str(tmp_path / "nope.csv"), "--no-openalex", "--out", str(out)])
+    assert "scimago" not in json.loads(out.read_text())["sources"]
